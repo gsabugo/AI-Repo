@@ -1,0 +1,7 @@
+# Local clones of the other repos (each keeps its own history and remote)
+/repos/
+
+# Secrets and local settings
+.env
+.env.*
+.claude/settings.local.json
