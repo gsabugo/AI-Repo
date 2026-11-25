@@ -16,7 +16,7 @@ This is the Home Repo: the one place that holds the shared skills, steering file
 |------|---------|
 | `AGENTS.md` | This file: intro and pointers to the other repos. |
 | `CLAUDE.md` | One-line pointer to this file (Claude Code loads `CLAUDE.md`). |
-| `.claude/skills/` | Shared skills, one folder per skill with a `SKILL.md`. Currently: `grill-with-docs`, `grilling` and `domain-modeling` (copied from mattpocock/skills; the three must stay together, see `docs/skills-sources.md`). Other skills live in each repo until they are promoted here. |
+| `.claude/skills/` | Shared skills, one folder per skill with a `SKILL.md`. Currently: `grill-with-docs`, `grilling` and `domain-modeling` (copied from mattpocock/skills; the three must stay together), plus `grill-with-brain` and `brain-modeling` (our brain-backed variant, needs the `blp_brain` MCP; depends on `grilling`). See `docs/skills-sources.md`. Other skills live in each repo until they are promoted here. |
 | `docs/` | Shared docs: coding standards, glossary, cross-repo decisions (ADRs). |
 | `repos/` | Local clones of the repos below. Git-ignored. |
 
