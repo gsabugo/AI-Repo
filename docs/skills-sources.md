@@ -15,6 +15,17 @@ Skills in `.claude/skills/` that come from an upstream repo are copied unmodifie
 
 **The three go together.** `grill-with-docs` does not work without the other two. Never remove or update only one of them.
 
+## coleam00/excalidraw-diagram-skill
+
+- Upstream: https://github.com/coleam00/excalidraw-diagram-skill (no LICENSE file in the upstream repo)
+- Copied from commit `8646fcc` (2026-03-01), installed 2026-11-26
+
+| Skill | Upstream path | Notes |
+|-------|---------------|-------|
+| `excalidraw-diagram` | repo root (`SKILL.md`, `README.md`, `.gitignore`, `references/`) | Generates `.excalidraw` JSON diagrams. Self-contained. Colors live in `references/color-palette.md` (the one file meant to be customized). |
+
+**Renderer (optional, per machine).** The skill's render-and-check loop needs `uv` and Playwright's Chromium: `cd .claude/skills/excalidraw-diagram/references && uv sync && uv run playwright install chromium`. This creates `references/.venv/`, which the skill's own `.gitignore` keeps out of git. At render time `render_template.html` loads `@excalidraw/excalidraw` from `esm.sh` (unpinned version), so rendering needs internet access.
+
 ## Skills written in this repo
 
 | Skill | Based on | Notes |
