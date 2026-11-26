@@ -22,6 +22,12 @@ Skills in `.claude/skills/` that come from an upstream repo are copied unmodifie
 | `grill-with-brain` | `grill-with-docs` | User-invoked only (`/grill-with-brain`). Its `SKILL.md` calls `grilling` and `brain-modeling`. |
 | `brain-modeling` | `domain-modeling` | Reads the bank's brain through the `blp_brain` MCP (`buscar`, `leer_nota`, `proyecto`, `novedades`) instead of `GLOSSARY.md`/ADRs. The brain is read-only: the skill writes nothing and closes with a summary in the conversation; `enviar_feedback` is only offered, never sent unprompted. Requires the `blp_brain` connector to be active. |
 
+## Skills imported from local packages
+
+| Skill | Source | Notes |
+|-------|--------|-------|
+| `grillme-blp` | Plugin package `Grillame-blp-v1` (skill `grillame-blp`), installed 2026-11-26 | Renamed to `grillme-blp` (only the `name` field changed; content as received). Spanish-language interview ("grillame") for non-technical bank staff: short survey (`relevamiento`) or functional spec with the BLP methodology (dev `.md`/HTML + business HTML/PDF). Self-contained; refers to a `marca-blp` skill for branding that is not in this repo. |
+
 `grill-with-brain` also depends on `grilling` (from mattpocock/skills, above): keep it with the other two.
 
 ## Artifacts written by the upstream skills
