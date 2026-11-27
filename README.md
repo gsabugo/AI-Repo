@@ -24,7 +24,11 @@ CLAUDE.md          # "@AGENTS.md" (Claude Code loads CLAUDE.md)
 .claude/skills/    # shared skills (one folder each, with SKILL.md)
 docs/              # shared docs: coding standards, glossary, ADRs
 repos/             # local clones of the other repos (git-ignored)
+otras-fuentes/     # transient input that is not a repo: drafts, exports, notes (contents git-ignored)
+generados/         # task output, one folder per task (contents git-ignored)
 ```
+
+Before each task the agent asks which sources to use (the `blp_brain` MCP, repos in `repos/`, entries in `otras-fuentes/`, or none) and where to put the output. See "Sources and output" in `AGENTS.md`.
 
 ## Adding a repo
 

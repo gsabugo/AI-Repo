@@ -5,3 +5,11 @@
 .env
 .env.*
 .claude/settings.local.json
+
+# Transient input material that is not a repo (only the README is versioned)
+/otras-fuentes/*
+!/otras-fuentes/README.md
+
+# Generated output of tasks (only the README is versioned)
+/generados/*
+!/generados/README.md

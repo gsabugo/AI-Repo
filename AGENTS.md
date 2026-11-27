@@ -10,6 +10,40 @@ This is the Home Repo: the one place that holds the shared skills, steering file
 - Never read or print secrets (`.env`, credentials, tokens) in any repo.
 - Do not push, open PRs or touch remotes unless asked explicitly.
 
+## Sources and output: ask before every task
+
+When the user asks for something from this directory, before doing any work, ask **which sources to use** and **where to put the output**, with the `AskUserQuestion` tool and in the user's language (Spanish by default). Then work only from the chosen sources and write only to the chosen output.
+
+### 1. Build the source options fresh each time
+
+The folders change, so list them at the moment of asking:
+
+- **brain-tecro**: the `blp_brain` MCP (bank projects, meetings, systems, glossary).
+- **Each folder in `repos/`**: one option per clone, including clones not yet listed under "Other Repos".
+- **Each entry in `otras-fuentes/`**: one option per folder or loose file, except its `README.md`. If it holds nothing else, leave this group out.
+- **Ninguna**: a general question unrelated to the work in this Home Repo. Answer from general knowledge; do not open repos, `otras-fuentes/` or the MCP.
+
+### 2. Ask
+
+- **Sources** (multi-select). If all options fit in one question (at most 4), ask one question. Otherwise split them into up to three multi-select questions: "General" (brain-tecro, Ninguna), "Repos" and "Otras fuentes". If a group has more than 4 entries, show the 4 most relevant to the request; the user can name the others through "Other".
+- **Output** (single select, as the last question):
+  - `generados/<YYYY-MM-DD>-<slug>/` (recommended whenever files are produced; `<slug>` is a short kebab-case name for the task).
+  - Only in the chat (no files).
+  - Inside the chosen repo: only when the task is to change that repo's code. Follow that repo's rules and the worktree rule above.
+
+### 3. Work within the choice
+
+- Read only the chosen sources. If they lack what the task needs, say so and ask before using another source.
+- Write every generated file (docs, diagrams, exports, scripts, drafts) to the chosen output only. Never write to `otras-fuentes/`: it is input, not output.
+- End the answer with the sources used and the output path.
+
+### When not to ask
+
+- The message already names sources and output, e.g. `fuentes: brain, PRECA; salida: chat`. If it names only one of the two, ask only for the other.
+- Follow-up messages of the same task: keep the earlier choice until the user changes it or starts a new task.
+- Work on this Home Repo itself (its `AGENTS.md`, skills, docs, `.gitignore`).
+- A skill that fixes its own sources (e.g. `grill-with-brain` uses the brain) keeps them; still ask for the output if it writes files and does not fix a location.
+
 ## Layout
 
 | Path | Purpose |
@@ -19,6 +53,8 @@ This is the Home Repo: the one place that holds the shared skills, steering file
 | `.claude/skills/` | Shared skills, one folder per skill with a `SKILL.md`. Currently: `grill-with-docs`, `grilling` and `domain-modeling` (copied from mattpocock/skills; the three must stay together), plus `grill-with-brain` and `brain-modeling` (our brain-backed variant, needs the `blp_brain` MCP; depends on `grilling`), and `grillme-blp` (interview for non-technical bank staff, producing a short survey or a BLP-methodology functional spec), and `excalidraw-diagram` (from coleam00/excalidraw-diagram-skill: generates Excalidraw diagrams; optional renderer needs `uv` + Playwright). See `docs/skills-sources.md`. Other skills live in each repo until they are promoted here. |
 | `docs/` | Shared docs: coding standards, glossary, cross-repo decisions (ADRs). |
 | `repos/` | Local clones of the repos below. Git-ignored. |
+| `otras-fuentes/` | Transient input material that is not a repo: drafts, exports, notes, documents. Contents git-ignored (only its `README.md` is versioned). Read-only for agents. |
+| `generados/` | Output of tasks, one folder per task (`<YYYY-MM-DD>-<slug>/`). Contents git-ignored (only its `README.md` is versioned). |
 
 ## Other Repos
 
