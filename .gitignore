@@ -1,5 +1,6 @@
-# Local clones of the other repos (each keeps its own history and remote)
-/repos/
+# Local clones of the other repos (each keeps its own history and remote; only the README is versioned)
+/repos/*
+!/repos/README.md
 
 # Secrets and local settings
 .env

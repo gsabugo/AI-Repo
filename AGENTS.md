@@ -52,7 +52,7 @@ The folders change, so list them at the moment of asking:
 | `CLAUDE.md` | One-line pointer to this file (Claude Code loads `CLAUDE.md`). |
 | `.claude/skills/` | Shared skills, one folder per skill with a `SKILL.md`. Currently: `grill-with-docs`, `grilling` and `domain-modeling` (copied from mattpocock/skills; the three must stay together), plus `grill-with-brain` and `brain-modeling` (our brain-backed variant, needs the `blp_brain` MCP; depends on `grilling`), and `grillme-blp` (interview for non-technical bank staff, producing a short survey or a BLP-methodology functional spec), and `excalidraw-diagram` (from coleam00/excalidraw-diagram-skill: generates Excalidraw diagrams; optional renderer needs `uv` + Playwright). See `docs/skills-sources.md`. Other skills live in each repo until they are promoted here. |
 | `docs/` | Shared docs: coding standards, glossary, cross-repo decisions (ADRs). |
-| `repos/` | Local clones of the repos below. Git-ignored. |
+| `repos/` | Local clones of the repos below. Contents git-ignored (only its `README.md` is versioned). |
 | `otras-fuentes/` | Transient input material that is not a repo: drafts, exports, notes, documents. Contents git-ignored (only its `README.md` is versioned). Read-only for agents. |
 | `generados/` | Output of tasks, one folder per task (`<YYYY-MM-DD>-<slug>/`). Contents git-ignored (only its `README.md` is versioned). |
 
