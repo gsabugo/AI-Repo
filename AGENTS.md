@@ -65,4 +65,5 @@ Add one line per repo, in this format:
 Past about 20 repos, group the pointers into one file per area under `docs/repos/` and point at those files instead.
 
 - blp-api-template-spring-boot-3.5.16 (Spring Boot 3.5.16 / Java 21 API template with Spring Batch and DB2 for i; ships its own skills, agent and wiki): `./repos/blp-api-template-spring-boot-3.5.16`. Clone from https://github.com/tecro-dev/blp-api-template-spring-boot-3.5.16.git if missing. Read its `CLAUDE.md` first. It is a template: to start a new project, clone it under the new project's name and run its `/setup-project` skill, rather than editing the template in place. Default branch for work is `develop`.
-- PRECA (Grails app, test copy; local only, no remote yet): `./repos/PRECA`. No remote: do not push or add one unless asked. Its `application.properties` is not versioned.
+- PRECA (Grails app, repo `Clientes` on the bank's GitLab): `./repos/Clientes`. Clone from http://git.blp.com.ar:8929/Grails/Clientes if missing. It has no `CLAUDE.md` / `AGENTS.md`. Default branch is `master`.
+- SEPADIG (Spring Boot backend of the SEPADIG project, repo `blp-api-prestamos`, built from the API template above): `./repos/blp-api-prestamos`. Clone from https://github.com/tecro-dev/blp-api-prestamos.git if missing. Read its `CLAUDE.md` first. Default branch for work is `develop`.
