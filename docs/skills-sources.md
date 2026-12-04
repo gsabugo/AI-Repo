@@ -39,6 +39,25 @@ Skills in `.claude/skills/` that come from an upstream repo are copied unmodifie
 |-------|--------|-------|
 | `grillme-blp` | Plugin package `Grillame-blp-v1` (skill `grillame-blp`), installed 2026-11-26 | Renamed to `grillme-blp` (only the `name` field changed; content as received). Spanish-language interview ("grillame") for non-technical bank staff: short survey (`relevamiento`) or functional spec with the BLP methodology (dev `.md`/HTML + business HTML/PDF). Self-contained; refers to a `marca-blp` skill for branding that is not in this repo. |
 
+## Plugins in this repo
+
+Plugins live under `plugins/<name>/`, copied unmodified, and are listed in the repo's marketplace `.claude-plugin/marketplace.json` (marketplace `home-repo`). To update one, replace the whole folder with the new package (its version lives in its own `plugin.json`) and run `claude plugin validate ./` from the repo root.
+
+`.claude/settings.json` declares the marketplace (`directory` source, path `./`) and enables its plugins for the project. Each person, once per machine, after trusting the folder: `claude plugin install discovery-tecro@home-repo --scope project` (or `/plugin` inside a session). The plugin is read in place from `plugins/`, so a `git pull` updates it; run `/reload-plugins` in an open session.
+
+| Plugin | Version | Source | Notes |
+|--------|---------|--------|-------|
+| `discovery-tecro` | 0.1.1 | Package `discovery-tecro-0.1.1.plugin` (Equipo TECRO-BLP), installed 2026-12-04 | Nine skills for the discovery of a new TECRO-BLP project, distilled from SEPADIG: `guia-discovery` (entry point), `iniciar-discovery`, `ingerir-fuente`, `gestionar-dudas`, `redactar-alcance`, `estimar-proyecto`, `redactar-funcional`, `generar-tickets`, `revisar-consistencia`. Invoked with the plugin prefix, e.g. `/discovery-tecro:guia-discovery`. See below. |
+
+**discovery-tecro: how it runs here.**
+
+- **Roles.** The skills were written for Cowork ("Cowork is the manager; Claude Code in the repo implements and is the only one that operates Jira"). Used from this Home Repo, the session plays the Cowork role: it writes documents, drafts and prompts, and never creates tickets in Jira. Loading into Jira is done by Claude Code inside the target repo, only after the PM/TL's explicit "aprobado".
+- **Output.** Each discovery project is one folder `generados/<YYYY-MM-DD>-discovery-<cod>/` (date of the kickoff, `<cod>` the project's short code), holding the plugin's tree (`00-gobierno/`, `01-discovery/`, `02-alcance/`, `wiki/`…). Later tasks of the same project keep writing into that folder. It is git-ignored: anything that must last goes to the project's repo, Confluence or Drive.
+- **Inputs.** Client material is read from `otras-fuentes/` and copied, unmodified, into the project's `01-discovery/input-cliente/` or `11-reuniones/transcripts/`; `otras-fuentes/` itself is never written.
+- **Overlap with `grillme-blp`.** Both write functional specs. `grillme-blp` interviews non-technical bank staff and produces a short survey or a BLP-methodology functional (HTML/PDF). `redactar-funcional` writes the functional of one MVP inside a discovery project, as the basis for Jira tickets.
+- **Optional PDF.** `estimar-proyecto/scripts/render_propuesta.py` renders a proposal to PDF with the TECRO look. Needs `reportlab` and `fonttools`; no network calls. The font is Space Grotesk (OFL, license in `assets/OFL.txt`).
+- `estimar-proyecto/references/formato-equipo-tecro.md` links to three internal Google Docs (Sepadig, Mailing and PPEE proposals) used only as format references.
+
 `grill-with-brain` also depends on `grilling` (from mattpocock/skills, above): keep it with the other two.
 
 ## Artifacts written by the upstream skills

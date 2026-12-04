@@ -1,0 +1,14 @@
+{
+  "name": "home-repo",
+  "owner": {
+    "name": "Equipo TECRO-BLP"
+  },
+  "description": "Plugins compartidos del Home Repo de TECRO-BLP.",
+  "plugins": [
+    {
+      "name": "discovery-tecro",
+      "source": "./plugins/discovery-tecro",
+      "description": "Discovery de proyectos nuevos para el equipo TECRO-BLP: arranque, ingesta de fuentes, dudas y cuestionarios, wiki, documento de alcance, documento funcional, estimación y borradores de tickets para Jira."
+    }
+  ]
+}

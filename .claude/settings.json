@@ -1,0 +1,13 @@
+{
+  "enabledPlugins": {
+    "discovery-tecro@home-repo": true
+  },
+  "extraKnownMarketplaces": {
+    "home-repo": {
+      "source": {
+        "source": "directory",
+        "path": "./"
+      }
+    }
+  }
+}
