@@ -29,7 +29,7 @@ The folders change, so list them at the moment of asking:
 - **Output** (single select, as the last question):
   - `generados/<YYYY-MM-DD>-<slug>/` (recommended whenever files are produced; `<slug>` is a short kebab-case name for the task).
   - Only in the chat (no files).
-  - Inside the chosen repo: only when the task is to change that repo's code. Follow that repo's rules and the worktree rule above.
+  - Inside the chosen repo: only when the task is to change that repo's code or its wiki. Follow that repo's rules and the worktree rule above.
 
 ### 3. Work within the choice
 
@@ -43,7 +43,17 @@ The folders change, so list them at the moment of asking:
 - Follow-up messages of the same task: keep the earlier choice until the user changes it or starts a new task.
 - Work on this Home Repo itself (its `AGENTS.md`, skills, docs, `.gitignore`).
 - A skill that fixes its own sources (e.g. `grill-with-brain` uses the brain) keeps them; still ask for the output if it writes files and does not fix a location.
+- Wiki tasks (`wiki-maintainer` agent): the output is always the knowledge base of the target repo. Ask only for the target repo and the sources, if they are not clear.
 - `discovery-tecro` skills: the output of a discovery project is always its folder `generados/<YYYY-MM-DD>-discovery-<cod>/` (created by `iniciar-discovery`, reused by the rest). Ask only for the sources, and for the project if it is not clear.
+
+## Repo wikis
+
+Each repo keeps its own wiki, inside that repo (`repos/<name>/wiki/`). The logic to feed and maintain it is shared and lives here, in the `wiki-maintainer` agent. This Home Repo has no wiki of its own.
+
+- To ingest sources, record requirements or decisions, query or lint a repo's wiki, delegate to `wiki-maintainer`. Give it the target repo's path, the sources and the operation.
+- The target repo's own convention wins. `blp-api-promociones` has its own wiki agent and `blp-api-prestamos` keeps consolidated files in `docs/` instead of a wiki; `wiki-maintainer` reads those rules and follows them.
+- The agent cannot talk to the user. If it returns a question or a proposal, ask the user and resume the same agent with the answer.
+- It leaves its changes uncommitted in the target repo. Commit there only when the user asks.
 
 ## Layout
 
@@ -52,6 +62,7 @@ The folders change, so list them at the moment of asking:
 | `AGENTS.md` | This file: intro and pointers to the other repos. |
 | `CLAUDE.md` | One-line pointer to this file (Claude Code loads `CLAUDE.md`). |
 | `.claude/skills/` | Shared skills, one folder per skill with a `SKILL.md`. Currently: `grill-with-docs`, `grilling` and `domain-modeling` (copied from mattpocock/skills; the three must stay together), plus `grill-with-brain` and `brain-modeling` (our brain-backed variant, needs the `blp_brain` MCP; depends on `grilling`), and `grillme-blp` (interview for non-technical bank staff, producing a short survey or a BLP-methodology functional spec), and `excalidraw-diagram` (from coleam00/excalidraw-diagram-skill: generates Excalidraw diagrams; optional renderer needs `uv` + Playwright). See `docs/skills-sources.md`. Other skills live in each repo until they are promoted here. |
+| `.claude/agents/` | Shared subagents, one file per agent. Currently: `wiki-maintainer` (see "Repo wikis"). |
 | `plugins/` | Shared Claude Code plugins, one folder per plugin, listed in the marketplace `.claude-plugin/marketplace.json` (`home-repo`). Currently: `discovery-tecro` (discovery of a new TECRO-BLP project: kickoff, sources, doubts, scope, estimate, functional per MVP, Jira ticket drafts; entry point `/discovery-tecro:guia-discovery`). See `docs/skills-sources.md`. |
 | `docs/` | Shared docs: coding standards, glossary, cross-repo decisions (ADRs). |
 | `repos/` | Local clones of the repos below. Contents git-ignored (only its `README.md` is versioned). |
@@ -69,3 +80,4 @@ Past about 20 repos, group the pointers into one file per area under `docs/repos
 - blp-api-template-spring-boot-3.5.16 (Spring Boot 3.5.16 / Java 21 API template with Spring Batch and DB2 for i; ships its own skills, agent and wiki): `./repos/blp-api-template-spring-boot-3.5.16`. Clone from https://github.com/tecro-dev/blp-api-template-spring-boot-3.5.16.git if missing. Read its `CLAUDE.md` first. It is a template: to start a new project, clone it under the new project's name and run its `/setup-project` skill, rather than editing the template in place. Default branch for work is `develop`.
 - PRECA (Grails app, repo `Clientes` on the bank's GitLab): `./repos/Clientes`. Clone from http://git.blp.com.ar:8929/Grails/Clientes if missing. It has no `CLAUDE.md` / `AGENTS.md`. Default branch is `master`.
 - SEPADIG (Spring Boot backend of the SEPADIG project, repo `blp-api-prestamos`, built from the API template above): `./repos/blp-api-prestamos`. Clone from https://github.com/tecro-dev/blp-api-prestamos.git if missing. Read its `CLAUDE.md` first. Default branch for work is `develop`.
+- blp-api-promociones (Spring Boot batch/REST API for credit/debit-card promotions, with its own skills and wiki): `./repos/blp-api-promociones`. Clone from https://github.com/tecro-dev/blp-api-promociones.git if missing. Read its `CLAUDE.md` first. Default branch for work is `develop`.

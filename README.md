@@ -22,6 +22,7 @@ git clone https://github.com/tecro-dev/blp-api-template-spring-boot-3.5.16.git r
 AGENTS.md          # intro + pointers to the other repos
 CLAUDE.md          # "@AGENTS.md" (Claude Code loads CLAUDE.md)
 .claude/skills/    # shared skills (one folder each, with SKILL.md)
+.claude/agents/    # shared subagents (wiki-maintainer: keeps the wiki of each repo, inside that repo)
 docs/              # shared docs: coding standards, glossary, ADRs
 repos/             # local clones of the other repos (git-ignored)
 otras-fuentes/     # transient input that is not a repo: drafts, exports, notes (contents git-ignored)

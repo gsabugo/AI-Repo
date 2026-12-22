@@ -33,6 +33,12 @@ Skills in `.claude/skills/` that come from an upstream repo are copied unmodifie
 | `grill-with-brain` | `grill-with-docs` | User-invoked only (`/grill-with-brain`). Its `SKILL.md` calls `grilling` and `brain-modeling`. |
 | `brain-modeling` | `domain-modeling` | Reads the bank's brain through the `blp_brain` MCP (`buscar`, `leer_nota`, `proyecto`, `novedades`) instead of `GLOSSARY.md`/ADRs. The brain is read-only: the skill writes nothing and closes with a summary in the conversation; `enviar_feedback` is only offered, never sent unprompted. Requires the `blp_brain` connector to be active. |
 
+## Agents written in this repo
+
+| Agent | Based on | Notes |
+|-------|----------|-------|
+| `wiki-maintainer` | `wiki-maintainer` of `blp-api-template-spring-boot-3.5.16` (commit `e9172b9`), itself a general version of `promociones-wiki-maintainer` in `blp-api-promociones` | Works on any repo under `repos/` and writes only inside that repo. Adds to the original: choosing the target repo, giving way to the repo's own documentation agent, `requirements/` pages, and `open-questions.md` as part of the structure. The copies in those repos stay for whoever works inside them; port improvements by hand. |
+
 ## Skills imported from local packages
 
 | Skill | Source | Notes |
