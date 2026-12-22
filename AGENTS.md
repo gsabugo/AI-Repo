@@ -59,8 +59,7 @@ Each repo keeps its own wiki, inside that repo (`repos/<name>/wiki/`). The logic
 
 | Path | Purpose |
 |------|---------|
-| `AGENTS.md` | This file: intro and pointers to the other repos. |
-| `CLAUDE.md` | One-line pointer to this file (Claude Code loads `CLAUDE.md`). |
+| `AGENTS.md` | This file: intro and pointers to the other repos. Claude Code (v2.1.277 or later) loads it directly, so there is no `CLAUDE.md`; do not add one, or a `CLAUDE.local.md`: by default either stops this file from loading. |
 | `.claude/skills/` | Shared skills, one folder per skill with a `SKILL.md`. Currently: `grill-with-docs`, `grilling` and `domain-modeling` (copied from mattpocock/skills; the three must stay together), plus `grill-with-brain` and `brain-modeling` (our brain-backed variant, needs the `blp_brain` MCP; depends on `grilling`), and `grillme-blp` (interview for non-technical bank staff, producing a short survey or a BLP-methodology functional spec), and `excalidraw-diagram` (from coleam00/excalidraw-diagram-skill: generates Excalidraw diagrams; optional renderer needs `uv` + Playwright). See `docs/skills-sources.md`. Other skills live in each repo until they are promoted here. |
 | `.claude/agents/` | Shared subagents, one file per agent. Currently: `wiki-maintainer` (see "Repo wikis"). |
 | `plugins/` | Shared Claude Code plugins, one folder per plugin, listed in the marketplace `.claude-plugin/marketplace.json` (`home-repo`). Currently: `discovery-tecro` (discovery of a new TECRO-BLP project: kickoff, sources, doubts, scope, estimate, functional per MVP, Jira ticket drafts; entry point `/discovery-tecro:guia-discovery`). See `docs/skills-sources.md`. |
