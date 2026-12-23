@@ -32,6 +32,7 @@ Skills in `.claude/skills/` that come from an upstream repo are copied unmodifie
 |-------|----------|-------|
 | `grill-with-brain` | `grill-with-docs` | User-invoked only (`/grill-with-brain`). Its `SKILL.md` calls `grilling` and `brain-modeling`. |
 | `brain-modeling` | `domain-modeling` | Reads the bank's brain through the `blp_brain` MCP (`buscar`, `leer_nota`, `proyecto`, `novedades`) instead of `GLOSSARY.md`/ADRs. The brain is read-only: the skill writes nothing and closes with a summary in the conversation; `enviar_feedback` is only offered, never sent unprompted. Requires the `blp_brain` connector to be active. |
+| `create-commit-message`, `create-pull-request`, `create-release-notes` | The skills of the same name in `blp-api-promociones` (commit `718849b`), compared with those of the API template and `blp-api-prestamos` | Same formats, with nothing predefined: repo, issue key, reviewers, assignee, Jira data and environments are resolved from the target repo or asked. A repo's own version of the skill wins. Also cover GitLab repos and repos without a commit convention. The copies in those repos stay; port improvements by hand. |
 
 ## Agents written in this repo
 

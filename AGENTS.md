@@ -9,6 +9,7 @@ This is the Home Repo: the one place that holds the shared skills, steering file
 - Each repo is cloned once.
 - Never read or print secrets (`.env`, credentials, tokens) in any repo.
 - Do not push, open PRs or touch remotes unless asked explicitly.
+- Language by host: in repos hosted on GitLab (the bank's server, `git.blp.com.ar`), write commit messages, merge request titles, descriptions and comments, release notes and new code comments **in Spanish**. In GitHub repos write them in English. A repo's own rules win.
 
 ## Sources and output: ask before every task
 
@@ -44,6 +45,7 @@ The folders change, so list them at the moment of asking:
 - Work on this Home Repo itself (its `AGENTS.md`, skills, docs, `.gitignore`).
 - A skill that fixes its own sources (e.g. `grill-with-brain` uses the brain) keeps them; still ask for the output if it writes files and does not fix a location.
 - Wiki tasks (`wiki-maintainer` agent): the output is always the knowledge base of the target repo. Ask only for the target repo and the sources, if they are not clear.
+- `create-commit-message`, `create-pull-request` and `create-release-notes`: the source is the target repo and the output is the chat, or the commit or PR asked for. Ask only for the target repo, if it is not clear, and for what the skill itself asks.
 - `discovery-tecro` skills: the output of a discovery project is always its folder `generados/<YYYY-MM-DD>-discovery-<cod>/` (created by `iniciar-discovery`, reused by the rest). Ask only for the sources, and for the project if it is not clear.
 
 ## Repo wikis
@@ -60,7 +62,7 @@ Each repo keeps its own wiki, inside that repo (`repos/<name>/wiki/`). The logic
 | Path | Purpose |
 |------|---------|
 | `AGENTS.md` | This file: intro and pointers to the other repos. Claude Code (v2.1.277 or later) loads it directly, so there is no `CLAUDE.md`; do not add one, or a `CLAUDE.local.md`: by default either stops this file from loading. |
-| `.claude/skills/` | Shared skills, one folder per skill with a `SKILL.md`. Currently: `grill-with-docs`, `grilling` and `domain-modeling` (copied from mattpocock/skills; the three must stay together), plus `grill-with-brain` and `brain-modeling` (our brain-backed variant, needs the `blp_brain` MCP; depends on `grilling`), and `grillme-blp` (interview for non-technical bank staff, producing a short survey or a BLP-methodology functional spec), and `excalidraw-diagram` (from coleam00/excalidraw-diagram-skill: generates Excalidraw diagrams; optional renderer needs `uv` + Playwright). See `docs/skills-sources.md`. Other skills live in each repo until they are promoted here. |
+| `.claude/skills/` | Shared skills, one folder per skill with a `SKILL.md`. Currently: `grill-with-docs`, `grilling` and `domain-modeling` (copied from mattpocock/skills; the three must stay together), plus `grill-with-brain` and `brain-modeling` (our brain-backed variant, needs the `blp_brain` MCP; depends on `grilling`), and `grillme-blp` (interview for non-technical bank staff, producing a short survey or a BLP-methodology functional spec), and `excalidraw-diagram` (from coleam00/excalidraw-diagram-skill: generates Excalidraw diagrams; optional renderer needs `uv` + Playwright), and `create-commit-message`, `create-pull-request` and `create-release-notes` (for any repo in `repos/`; they take issue keys, reviewers and branches from the target repo or ask, and that repo's own rules win). See `docs/skills-sources.md`. Other skills live in each repo until they are promoted here. |
 | `.claude/agents/` | Shared subagents, one file per agent. Currently: `wiki-maintainer` (see "Repo wikis"). |
 | `plugins/` | Shared Claude Code plugins, one folder per plugin, listed in the marketplace `.claude-plugin/marketplace.json` (`home-repo`). Currently: `discovery-tecro` (discovery of a new TECRO-BLP project: kickoff, sources, doubts, scope, estimate, functional per MVP, Jira ticket drafts; entry point `/discovery-tecro:guia-discovery`). See `docs/skills-sources.md`. |
 | `docs/` | Shared docs: coding standards, glossary, cross-repo decisions (ADRs). |
