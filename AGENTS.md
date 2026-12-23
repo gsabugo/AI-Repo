@@ -6,7 +6,7 @@ This is the Home Repo: the one place that holds the shared skills, steering file
 
 - Repos live under `./repos/` (git-ignored). If a repo is missing at its path, clone it there from the remote listed below. If it is already there, work in it directly.
 - Before changing a repo, read its own `CLAUDE.md` / `AGENTS.md`: those rules win for that repo's code. Rules in this file apply to cross-repo work.
-- Each repo is cloned once. For feature work, use a git worktree inside that clone so several agents can work on the same repo at once.
+- Each repo is cloned once.
 - Never read or print secrets (`.env`, credentials, tokens) in any repo.
 - Do not push, open PRs or touch remotes unless asked explicitly.
 
@@ -29,7 +29,7 @@ The folders change, so list them at the moment of asking:
 - **Output** (single select, as the last question):
   - `generados/<YYYY-MM-DD>-<slug>/` (recommended whenever files are produced; `<slug>` is a short kebab-case name for the task).
   - Only in the chat (no files).
-  - Inside the chosen repo: only when the task is to change that repo's code or its wiki. Follow that repo's rules and the worktree rule above.
+  - Inside the chosen repo: only when the task is to change that repo's code or its wiki. Follow that repo's rules.
 
 ### 3. Work within the choice
 
